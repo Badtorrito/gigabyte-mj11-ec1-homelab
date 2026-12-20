@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="544" viewBox="0 0 1080 544" role="img" aria-labelledby="title description">
+<title id="title">Rear fan response to a temporary change in the motherboard curve</title>
+<desc id="description">Redfish readings for one MJ11 board. The rear fan settled at 750 RPM, reached 1500 with the higher motherboard request and returned to 750. The CPU fan measured 1050 to 1200 RPM. Time starts with the board series in the CSV.</desc>
+<rect width="1080" height="544" rx="14" fill="#f3f6fa"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#132f45">
+<text x="43" y="46" font-weight="700" font-size="29">Rear fan speed followed the motherboard rule</text>
+<text x="43" y="79" font-size="19" fill="#41586e">MJ11-EC1-OT   /   BMC 12.61.43   /   Redfish samples during the profile changes</text>
+<circle cx="51" cy="116" r="6.5" fill="#007668"/><text x="68" y="122" font-size="18" font-weight="600">Rear · SYS_FAN1</text>
+<rect x="260" y="110" width="12" height="12" fill="#9d471e"/><text x="284" y="122" font-size="18" font-weight="600">CPU · CPU0_FAN</text>
+<text x="1020" y="122" font-size="17" text-anchor="end" fill="#42566a">Points are individual readings</text>
+<rect x="100" y="184" width="920" height="234" fill="#ffffff"/>
+<rect x="100" y="184" width="232.7" height="234" fill="#e0f3ef"/><text x="216.3" y="170" font-size="18" font-weight="600" text-anchor="middle">quiet35</text>
+<rect x="368.3" y="184" width="255.5" height="234" fill="#fdeccf"/><text x="496" y="170" font-size="18" font-weight="600" text-anchor="middle">Board test</text>
+<rect x="694.8" y="184" width="325.2" height="234" fill="#e0f3ef"/><text x="857.4" y="170" font-size="18" font-weight="600" text-anchor="middle">quiet35 restored</text>
+<path d="M100 417H1020" stroke="#bfd0d9" stroke-dasharray="4 5"/><text x="84" y="423" text-anchor="end" font-size="17">600</text>
+<path d="M100 384H1020" stroke="#bfd0d9" stroke-dasharray="4 5"/><text x="84" y="390" text-anchor="end" font-size="17">750</text>
+<path d="M100 351H1020" stroke="#bfd0d9" stroke-dasharray="4 5"/><text x="84" y="357" text-anchor="end" font-size="17">900</text>
+<path d="M100 318H1020" stroke="#bfd0d9" stroke-dasharray="4 5"/><text x="84" y="324" text-anchor="end" font-size="17">1050</text>
+<path d="M100 285H1020" stroke="#bfd0d9" stroke-dasharray="4 5"/><text x="84" y="291" text-anchor="end" font-size="17">1200</text>
+<path d="M100 252H1020" stroke="#bfd0d9" stroke-dasharray="4 5"/><text x="84" y="258" text-anchor="end" font-size="17">1350</text>
+<path d="M100 219H1020" stroke="#bfd0d9" stroke-dasharray="4 5"/><text x="84" y="225" text-anchor="end" font-size="17">1500</text>
+<text x="100" y="445" text-anchor="middle" font-size="17">190</text>
+<text x="253.3" y="445" text-anchor="middle" font-size="17">220</text>
+<text x="406.7" y="445" text-anchor="middle" font-size="17">250</text>
+<text x="560" y="445" text-anchor="middle" font-size="17">280</text>
+<text x="713.3" y="445" text-anchor="middle" font-size="17">310</text>
+<text x="866.7" y="445" text-anchor="middle" font-size="17">340</text>
+<text x="1020" y="445" text-anchor="middle" font-size="17">370</text>
+<text x="84" y="176" text-anchor="end" font-size="15" font-weight="700">RPM</text>
+<rect x="98.3" y="313" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="103.3" cy="219" r="5.8" fill="#007668"/>
+<rect x="122.8" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="127.8" cy="384" r="5.8" fill="#007668"/>
+<rect x="148.8" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="153.8" cy="384" r="5.8" fill="#007668"/>
+<rect x="178.3" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="183.3" cy="384" r="5.8" fill="#007668"/>
+<rect x="205.4" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="210.4" cy="384" r="5.8" fill="#007668"/>
+<rect x="224.9" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="229.9" cy="384" r="5.8" fill="#007668"/>
+<rect x="250.7" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="255.7" cy="384" r="5.8" fill="#007668"/>
+<rect x="276.1" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="281.1" cy="384" r="5.8" fill="#007668"/>
+<rect x="301.2" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="306.2" cy="384" r="5.8" fill="#007668"/>
+<rect x="327.7" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="332.7" cy="384" r="5.8" fill="#007668"/>
+<rect x="363.3" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="368.3" cy="384" r="5.8" fill="#007668"/>
+<rect x="388.2" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="393.2" cy="219" r="5.8" fill="#007668"/>
+<rect x="413.8" y="313" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="418.8" cy="219" r="5.8" fill="#007668"/>
+<rect x="440" y="313" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="445" cy="219" r="5.8" fill="#007668"/>
+<rect x="464.4" y="313" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="469.4" cy="219" r="5.8" fill="#007668"/>
+<rect x="490.6" y="313" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="495.6" cy="219" r="5.8" fill="#007668"/>
+<rect x="515.6" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="520.6" cy="219" r="5.8" fill="#007668"/>
+<rect x="541.7" y="313" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="546.7" cy="219" r="5.8" fill="#007668"/>
+<rect x="567" y="313" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="572" cy="219" r="5.8" fill="#007668"/>
+<rect x="592.7" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="597.7" cy="219" r="5.8" fill="#007668"/>
+<rect x="618.8" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="623.8" cy="219" r="5.8" fill="#007668"/>
+<rect x="689.8" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="694.8" cy="384" r="5.8" fill="#007668"/>
+<rect x="721.7" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="726.7" cy="384" r="5.8" fill="#007668"/>
+<rect x="746.8" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="751.8" cy="384" r="5.8" fill="#007668"/>
+<rect x="772.4" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="777.4" cy="384" r="5.8" fill="#007668"/>
+<rect x="802" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="807" cy="384" r="5.8" fill="#007668"/>
+<rect x="823.9" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="828.9" cy="384" r="5.8" fill="#007668"/>
+<rect x="849.7" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="854.7" cy="384" r="5.8" fill="#007668"/>
+<rect x="874.8" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="879.8" cy="384" r="5.8" fill="#007668"/>
+<rect x="901.2" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="906.2" cy="384" r="5.8" fill="#007668"/>
+<rect x="925.7" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="930.7" cy="384" r="5.8" fill="#007668"/>
+<rect x="951.3" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="956.3" cy="384" r="5.8" fill="#007668"/>
+<rect x="977.4" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="982.4" cy="384" r="5.8" fill="#007668"/>
+<rect x="1002.2" y="280" width="10" height="10" rx="1" fill="#9d471e"/><circle cx="1007.2" cy="384" r="5.8" fill="#007668"/>
+<text x="560" y="476" font-size="17" text-anchor="middle">Seconds from the start of the board series</text>
+<text x="43" y="518" font-size="18" fill="#41586e">After the change back, all 121 rear fan samples over the next 601 seconds read 750 RPM.</text></g></svg>
