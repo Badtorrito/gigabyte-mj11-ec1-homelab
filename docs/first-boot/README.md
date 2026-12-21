@@ -76,4 +76,4 @@ I now check three things separately after a change. Can I reach Setup? Does the 
 
 ---
 
-[← 02 · Fan monitoring and control](../fan-control/README.md) · [Handbook](../../README.md)
+[← 02 · Fan monitoring and control](../fan-control/README.md) · [Handbook](../../README.md) · [Next · 04 · Memory compatibility and ECC errors →](../memory-ecc/README.md)

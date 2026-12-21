@@ -28,6 +28,18 @@ Three views inside my 4U R-CASE 6. The onboard KIOXIA worked. **The second NVMe 
 
 [POST loop](docs/first-boot/README.md#the-post-loop) · [Reading the event log](docs/first-boot/README.md#read-the-records-in-sequence) · [Firmware update](docs/first-boot/README.md#the-extra-confirmation)
 
+## [04 · Memory compatibility and ECC errors](docs/memory-ecc/README.md)
+
+**MemTest86 showed zero data errors while ECC events filled the log.** I got one clean pass with a 32 GB SK hynix RDIMM in B1 at 2133 MT/s. Here is how I changed the clock and checked for new errors.
+
+[What to check](docs/memory-ecc/README.md#two-counters-to-watch) · [F09 settings](docs/memory-ecc/README.md#how-i-tested-2133-mts) · [Test results](docs/memory-ecc/README.md#what-changed) · [If errors return](docs/memory-ecc/README.md#if-errors-return)
+
+## [07 · Hardware monitoring, IPMI and Redfish](docs/hardware-monitoring/README.md)
+
+**Redfish reported a maximum of 150 records. My BMC had room for 1,022.** I used the IPMI allocation fields to correct the graph and checked event times before blaming a new memory test.
+
+[Read the SEL](docs/hardware-monitoring/README.md#read-the-log) · [Calculate usage](docs/hardware-monitoring/README.md#calculate-sel-usage) · [Event times](docs/hardware-monitoring/README.md#is-this-a-new-error) · [Missing readings](docs/hardware-monitoring/README.md#when-a-reading-disappears)
+
 ## Find your symptom
 
 | What you see | Start here |
@@ -41,6 +53,12 @@ Three views inside my 4U R-CASE 6. The onboard KIOXIA worked. **The second NVMe 
 | The CPU fan reaches 3000 RPM after a map change | [Failed test and rollback](docs/fan-control/README.md#first-test) |
 | The monitoring graph is blank | [Check the sensor ID](docs/fan-control/README.md#monitoring) |
 | The fan stays fast after restoring a profile | [Compare the two trials](docs/fan-control/README.md#temperature-rules) |
+| MemTest86 shows `Errors: 0` alongside ECC messages | [Check both counters](docs/memory-ecc/README.md#two-counters-to-watch) |
+| ECC errors appear at 2400 MT/s | [How I tested 2133 MT/s on F09](docs/memory-ecc/README.md#how-i-tested-2133-mts) |
+| An ECC event names an empty slot | [Compare the physical slot and inventory](docs/hardware-monitoring/README.md#when-the-slot-looks-wrong) |
+| The SEL percentage looks too low | [Check allocation units](docs/hardware-monitoring/README.md#calculate-sel-usage) |
+| An old ECC alert appears during a new test | [Compare the two timestamps](docs/hardware-monitoring/README.md#is-this-a-new-error) |
+| Sensor readings disappear or Redfish times out | [Check power and request timing](docs/hardware-monitoring/README.md#when-a-reading-disappears) |
 
 ## Acknowledgements
 
