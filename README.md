@@ -40,6 +40,12 @@ Three views inside my 4U R-CASE 6. The onboard KIOXIA worked. **The second NVMe 
 
 [Two paths](docs/second-nvme/README.md#the-same-card-in-two-computers) · [Linux checks](docs/second-nvme/README.md#check-for-the-controller-first) · [Connectors](docs/second-nvme/README.md#which-connector) · [Test results](docs/second-nvme/README.md#what-i-tried-on-f09)
 
+## [06 · BIOS F09 and firmware limits](docs/bios-f09/README.md)
+
+**What if the board hangs before I can undo a BIOS change?** I traced when F09 can load factory defaults, compared them with my saved settings and tested a rollback on copies in memory.
+
+[Active settings](docs/bios-f09/README.md#check-the-active-settings) · [Power On](docs/bios-f09/README.md#will-the-board-start-after-a-power-cut) · [Bifurcation](docs/bios-f09/README.md#can-u2_2-run-as-two-x4-ports) · [Verify](docs/bios-f09/README.md#what-verify-returned) · [UEFI shell](docs/bios-f09/README.md#can-the-uefi-shell-change-setup) · [Rollback test](docs/bios-f09/README.md#what-i-could-restore-in-memory) · [Recovery](docs/bios-f09/README.md#if-post-never-finishes)
+
 ## [07 · Hardware monitoring, IPMI and Redfish](docs/hardware-monitoring/README.md)
 
 **Redfish reported a maximum of 150 records. My BMC had room for 1,022.** I used the IPMI allocation fields to correct the graph and checked event times before blaming a new memory test.
@@ -57,6 +63,12 @@ Three views inside my 4U R-CASE 6. The onboard KIOXIA worked. **The second NVMe 
 | The NVMe adapter lights up but the drive is missing | [Check for the PCI controller](docs/second-nvme/README.md#check-for-the-controller-first) |
 | A forum post says to use the second socket | [Identify the adapter first](docs/second-nvme/README.md#which-connector) |
 | The BIOS speed setting changed but the SSD is still missing | [Compare the link readings](docs/second-nvme/README.md#what-i-tried-on-f09) |
+| A BIOS change is pending or appears to have failed | [Check the queue and active values](docs/bios-f09/README.md#check-the-active-settings) |
+| Power On reverted after POST | [Check three views of the policy](docs/bios-f09/README.md#will-the-board-start-after-a-power-cut) |
+| U2_2 only offers Enabled and Disabled | [What I found in F09](docs/bios-f09/README.md#can-u2_2-run-as-two-x4-ports) |
+| BIOS Verify returned an empty array | [What I could confirm](docs/bios-f09/README.md#what-verify-returned) |
+| POST stops before the UEFI shell can start | [When F09 can load defaults](docs/bios-f09/README.md#if-post-never-finishes) |
+| The board boots after a reset, but some settings have changed | [Three checks after POST](docs/bios-f09/README.md#what-i-would-check-after-post) |
 | The rear fan spins but IPMI shows `No Reading` | [Check the sensor name](docs/fan-control/README.md#1-identify-the-sensor) |
 | The CPU fan reaches 3000 RPM after a map change | [Failed test and rollback](docs/fan-control/README.md#first-test) |
 | The monitoring graph is blank | [Check the sensor ID](docs/fan-control/README.md#monitoring) |

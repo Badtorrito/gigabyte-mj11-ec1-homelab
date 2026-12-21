@@ -81,4 +81,4 @@ I haven't completed this comparison. If you've made a similar setup work, the mo
 
 ---
 
-[← 04 · Memory compatibility and ECC errors](../memory-ecc/README.md) · [Handbook](../../README.md) · [Next · 07 · Hardware monitoring, IPMI and Redfish →](../hardware-monitoring/README.md)
+[← 04 · Memory compatibility and ECC errors](../memory-ecc/README.md) · [Handbook](../../README.md) · [Next · 06 · BIOS F09 and firmware limits →](../bios-f09/README.md)

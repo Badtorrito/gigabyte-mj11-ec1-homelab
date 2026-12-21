@@ -83,4 +83,4 @@ For intermittent timeouts I would stagger the reads, then compare several rounds
 
 ---
 
-[← 05 · Second NVMe, SlimSAS and PCIe](../second-nvme/README.md) · [Handbook](../../README.md)
+[← 06 · BIOS F09 and firmware limits](../bios-f09/README.md) · [Handbook](../../README.md)
