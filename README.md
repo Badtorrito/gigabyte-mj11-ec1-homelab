@@ -22,10 +22,20 @@ Three views inside my 4U R-CASE 6. The onboard KIOXIA worked. **The second NVMe 
 
 [Channel map](docs/fan-control/README.md#channel-map) · [Fan curves](docs/fan-control/README.md#the-two-rules-i-kept) · [Response chart](docs/fan-control/README.md#measured-response) · [333 Redfish samples](docs/fan-control/measurements.csv)
 
+## [03 · First boot and the BMC clock](docs/first-boot/README.md)
+
+**The POST loop stopped when I put `CLR_CMOS` back on pins 1–2.** The clock still jumped to 2021. I traced 106 clock changes in the event log, corrected the host clock and later updated MegaRAC from 12.49.06 to 12.61.43.
+
+[POST loop](docs/first-boot/README.md#the-post-loop) · [Reading the event log](docs/first-boot/README.md#read-the-records-in-sequence) · [Firmware update](docs/first-boot/README.md#the-extra-confirmation)
+
 ## Find your symptom
 
 | What you see | Start here |
 | --- | --- |
+| KVM shows `Reading BMC FRU`, code `62`, then `No Signal` | [Check the jumper position](docs/first-boot/README.md#the-post-loop) |
+| The BMC date jumps to 2021 during POST | [Compare the two dates in Setup](docs/first-boot/README.md#the-clock-jump) |
+| MegaRAC shows `Session Expired` or the time is an hour off | [Separate the two clock changes](docs/first-boot/README.md#what-changed-after-i-set-the-clock) |
+| The firmware wizard appears stuck on `Processing` | [How I checked the update state](docs/first-boot/README.md#the-extra-confirmation) |
 | The NVMe adapter lights up but the drive is missing | [Compare both computers](docs/building-the-nas/README.md#what-the-led-told-me) |
 | The rear fan spins but IPMI shows `No Reading` | [Check the sensor name](docs/fan-control/README.md#1-identify-the-sensor) |
 | The CPU fan reaches 3000 RPM after a map change | [Failed test and rollback](docs/fan-control/README.md#first-test) |

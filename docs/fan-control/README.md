@@ -197,4 +197,4 @@ I used AI assistance to compare the maps, analyse sensor readings, illustrate th
 
 ---
 
-[← 01 · Building the NAS](../building-the-nas/README.md) · [Handbook](../../README.md)
+[← 01 · Building the NAS](../building-the-nas/README.md) · [Handbook](../../README.md) · [Next · 03 · First boot and the BMC clock →](../first-boot/README.md)
