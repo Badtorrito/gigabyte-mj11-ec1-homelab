@@ -1,16 +1,42 @@
-# Gigabyte MJ11-EC1-OT • Getting SYS_FAN1 RPM and fan control with the G431-MM0-OT identity
+[← Handbook](../../README.md) · [Find your symptom](../../README.md#find-your-symptom)
 
-**BIOS F09 · AMI MegaRAC 12.61.43 · AST2500 · One board tested on 16 December 2026**
+<a name="gigabyte-mj11-ec1-ot--getting-sys_fan1-rpm-and-fan-control-with-the-g431-mm0-ot-identity"></a>
 
-My rear Noctua was spinning, but IPMI said `No Reading` and Redfish returned `Absent`. The useful clue was a single underscore. On this board, `SYS_FAN_1` (0xA0) and `SYS_FAN1` (0xB9) refer to different hardware.
+# 02 · Fan monitoring and control
 
-I kept the product name `G431-MM0-OT` and the existing FRU data. I added two tachometer inputs **and** two corresponding PWM outputs to the device map, then tested the rear fan with its own temperature rules. The rear fan responded between **750 and 1500 RPM**. The first attempt, which added only the tachometer inputs, sent the CPU fan from 1050 to **3000 RPM** at idle. I rolled that version back.
+I could see the [rear Noctua](../building-the-nas/README.md#inside-the-case) spinning. IPMI said `No Reading` and Redfish returned `Absent`. On this board, a single underscore in the sensor name pointed me to a different piece of hardware.
 
-![Rear fan readings change from 750 to 1500 RPM and back to 750 when only the motherboard rule is changed. The CPU fan stays between 1050 and 1200 RPM.](fan-response.svg)
+**Tested 16 December 2026** · MJ11-EC1-OT · BIOS F09 · AMI MegaRAC 12.61.43 · AST2500
 
-[View the 333 selected sensor readings](measurements.csv) · [Channel map](#channel-map) · [What failed](#first-test) · [Temperature rules](#temperature-rules) · [Limits](#limits)
+> [!WARNING]
+> A wrong BMC map can affect CPU cooling. I tested one board at low load. Each map import restarted the management controller (BMC) and interrupted remote management. I had local access and could monitor the machine. I have no tested recovery procedure for an unreachable BMC. [Read the limits before making changes](#limits).
 
-> **Scope and risk.** These are measurements from a working NAS with one rear fan. This was an unofficial BMC configuration change. The BMC restarted during each map import and management access dropped temporarily. A wrong map can compromise cooling, including CPU cooling. I had local access and a way to monitor the machine. I have no tested recovery procedure for an unreachable BMC. This report contains no installable image.
+[Sensor checks](#how-i-identified-the-sensor) · [First test](#first-test) · [Paired map](#the-paired-map) · [Fan curves](#the-two-rules-i-kept) · [Results](#measured-response) · [Limits](#limits)
+
+## 1. Identify the sensor
+
+| Sensor | ID | Hardware on this board |
+| --- | --- | --- |
+| `SYS_FAN_1` | `0xA0` / 160 | Backplane controller |
+| `SYS_FAN1` | `0xB9` / 185 | Onboard header, rear fan |
+
+Only the first entry existed in my original sensor list. Changing the monitoring filter alone wouldn't have given me a reading. The [channel map](#channel-map) shows what I added.
+
+## 2. What went wrong
+
+Adding the tachometer inputs alone gave me a rear RPM reading and sent the CPU fan from 1050 to **3000 RPM** at idle. [I rolled back the first map](#first-test), then paired each new TACH input with a PWM output. I kept the original `G431-MM0-OT` product name and FRU data.
+
+## 3. Verify the response
+
+In the motherboard temperature trial, the rear fan settled at **750 RPM**, reached **1500 RPM** after a rule change and settled back at **750 RPM** when I restored `quiet35`.
+
+![Three stages of one rear fan test. The quiet35 profile settled at 750 RPM, the temporary rule at 1500 RPM and the restored profile at 750 RPM.](fan-stages.png)
+
+[View the chart](#measured-response) · [333 samples](measurements.csv) · [How to read the data](#reading-the-data)
+
+---
+
+**Test report** · This was an unofficial BMC configuration change. The XML below shows the differences I tested. It is not an installable image.
 
 ## How I identified the sensor
 
@@ -96,6 +122,10 @@ I checked the same 44 records plus the new 0xB9 and 0xBA entries, for 46 in all.
 
 ## Temperature rules
 
+I ran two separate trials. The first ended with a profile that had no rule for the rear fan. The second ended with a profile that explicitly controlled it. That difference matters when comparing the final speeds.
+
+### CPU rule trial
+
 I copied the existing profile and added one test rule for fan **185**. The input was CPU0_TEMP (1), with a 35% initial request and points at 30 °C / 35%, 33 °C / 65% and 60 °C / 100%. I chose low temperature points to see a change during light activity.
 
 - The baseline gave 1050 RPM in all 25 samples.
@@ -108,10 +138,15 @@ I copied the existing profile and added one test rule for fan **185**. The input
 
 In a profile I named `quiet35` I kept the original six rules and added two slope rules, both targeting only 185. Both started at 35% with hysteresis set to 0. The percentages below are requested values.
 
-| Input | Point 1 | Point 2 | Point 3 | Point 4 | Point 5 |
-| --- | --- | --- | --- | --- | --- |
-| CPU0_TEMP (1) | 40 °C / 35% | 45 °C / 40% | 55 °C / 55% | 65 °C / 75% | 75 °C / 100% |
-| MB_TEMP (8) | 35 °C / 35% | 40 °C / 50% | 45 °C / 65% | 50 °C / 80% | 55 °C / 100% |
+| Point | CPU0_TEMP (1) | MB_TEMP (8) |
+| --- | --- | --- |
+| 1 | 40 °C / 35% | 35 °C / 35% |
+| 2 | 45 °C / 40% | 40 °C / 50% |
+| 3 | 55 °C / 55% | 45 °C / 65% |
+| 4 | 65 °C / 75% | 50 °C / 80% |
+| 5 | 75 °C / 100% | 55 °C / 100% |
+
+### Motherboard rule trial
 
 To isolate the motherboard rule I changed only its points in a temporary copy. At a constant board temperature of 32 °C the copy requested 70%, while the CPU rule still requested 35% at 31 °C. The temporary board curve was 25/35, 30/70, 40/70, 50/80 and 55/100 (°C/%).
 
@@ -123,12 +158,23 @@ To isolate the motherboard rule I changed only its points in a temporary copy. A
 
 The response is consistent with the higher request taking precedence in this case. During the final run the CPU measured 31–38 °C, the DIMM 30–33 °C and the board 32–33 °C. Six local IPMI checks agreed with Redfish. I removed the temporary profile.
 
+### Measured response
+
+![Rear fan readings change from 750 to 1500 RPM and back to 750 when only the motherboard rule is changed. The CPU fan stays between 1050 and 1200 RPM.](fan-response.svg)
+
+*The chart shows a short window of the board test. Each point is a reading. The last 121 rear fan samples over 601 seconds were all 750 RPM.*
+
+[Read the data](#reading-the-data) · [View all 333 samples](measurements.csv)
+
+## Monitoring
+
+If the monitoring graph is still blank, check the exact sensor number. My original filter watched **160**. After verifying the new sensor with IPMI and Redfish, I switched the filter to **185** and kept missing readings distinct from zero. If 185 is missing from the sensor list, go back to the [initial checks](#how-i-identified-the-sensor).
+
 ## Limits
 
-- Only **SYS_FAN1** produced a measured response. SYS_FAN2 was present in the records and reported absent. I cannot confirm control of a second fan.
+- Of the two added system fan entries, only **SYS_FAN1** produced a measured response. SYS_FAN2 was present in the records and reported absent. I cannot confirm control of a second fan.
 - These tests cover low temperatures. I did not validate sustained full load, cold-start reliability, a stalled fan, a firmware update or physical recovery after loss of BMC access.
 - The minimum setting depends on the fan and case. I measured RPM, with no electrical duty or acoustic measurements. The curves are examples from this build.
-- If a monitoring graph is still blank, check the exact sensor number. My original monitoring filter watched 160. I had to select 185 and keep missing samples distinct from zero.
 
 ## Reading the data
 
@@ -147,4 +193,8 @@ Thank you to [Gizmo_Ger on Hardwareluxx, post #1827](https://www.hardwareluxx.de
 
 If you have measured **SYS_FAN2 (0xBA)** on this board, I would be interested in the BMC version, product name and RPM response. Please leave out serial numbers, IP addresses and FRU dumps.
 
-I used AI assistance to compare the maps, analyse sensor readings and write this report. The measurements came from my hardware.
+I used AI assistance to compare the maps, analyse sensor readings, illustrate the three stages and write this report. The [chart](#measured-response) and [CSV](measurements.csv) use readings from my hardware.
+
+---
+
+[← 01 · Building the NAS](../building-the-nas/README.md) · [Handbook](../../README.md)
