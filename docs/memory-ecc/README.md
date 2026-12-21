@@ -70,4 +70,4 @@ Mine read zero corrected and zero uncorrected after about 45 minutes at 2133 MT/
 
 ---
 
-[← 03 · First boot and the BMC clock](../first-boot/README.md) · [Handbook](../../README.md) · [Next · 07 · Hardware monitoring, IPMI and Redfish →](../hardware-monitoring/README.md)
+[← 03 · First boot and the BMC clock](../first-boot/README.md) · [Handbook](../../README.md) · [Next · 05 · Second NVMe, SlimSAS and PCIe →](../second-nvme/README.md)

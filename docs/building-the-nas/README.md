@@ -57,6 +57,8 @@ I also tried the BIOS F09 setting `Force to 5.0 GT/s` and restored `Auto` afterw
 > **Open question**  
 > I haven't isolated the cause. The comparison changed the computer and the connection path together. It can't tell me whether the cable, riser or board is responsible.
 
+In [chapter 05](../second-nvme/README.md) I trace the signal path, show the Linux checks and compare the results of both PCIe trials.
+
 ## From the case to the sensors
 
 The rear fan in the [overhead photo](#inside-the-case) gave me the opposite puzzle. I could see it working, yet the management controller had no speed reading. The next chapter follows that fan from the header to the monitoring graph.

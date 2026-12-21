@@ -12,7 +12,7 @@ When I put this NAS together, I could see the rear fan spinning, but the board r
 
 Three views inside my 4U R-CASE 6. The onboard KIOXIA worked. **The second NVMe is still an open question.** I tested the same card and drive in another computer.
 
-[Front panel](docs/building-the-nas/README.md#the-front-panel) · [Parts and layout](docs/building-the-nas/README.md#inside-the-case) · [Second NVMe tests](docs/building-the-nas/README.md#the-second-nvme)
+[Front panel](docs/building-the-nas/README.md#the-front-panel) · [Parts and layout](docs/building-the-nas/README.md#inside-the-case) · [Second NVMe layout](docs/building-the-nas/README.md#the-second-nvme)
 
 <a name="01--getting-sys_fan1-readings-and-fan-control"></a>
 
@@ -34,6 +34,12 @@ Three views inside my 4U R-CASE 6. The onboard KIOXIA worked. **The second NVMe 
 
 [What to check](docs/memory-ecc/README.md#two-counters-to-watch) · [F09 settings](docs/memory-ecc/README.md#how-i-tested-2133-mts) · [Test results](docs/memory-ecc/README.md#what-changed) · [If errors return](docs/memory-ecc/README.md#if-errors-return)
 
+## [05 · Second NVMe, SlimSAS and PCIe](docs/second-nvme/README.md)
+
+**One card, two computers, the same red LED.** The Samsung 980 appeared only in the direct PCIe slot. Here is how I traced the missing controller on the MJ11 and what I still need to test.
+
+[Two paths](docs/second-nvme/README.md#the-same-card-in-two-computers) · [Linux checks](docs/second-nvme/README.md#check-for-the-controller-first) · [Connectors](docs/second-nvme/README.md#which-connector) · [Test results](docs/second-nvme/README.md#what-i-tried-on-f09)
+
 ## [07 · Hardware monitoring, IPMI and Redfish](docs/hardware-monitoring/README.md)
 
 **Redfish reported a maximum of 150 records. My BMC had room for 1,022.** I used the IPMI allocation fields to correct the graph and checked event times before blaming a new memory test.
@@ -48,7 +54,9 @@ Three views inside my 4U R-CASE 6. The onboard KIOXIA worked. **The second NVMe 
 | The BMC date jumps to 2021 during POST | [Compare the two dates in Setup](docs/first-boot/README.md#the-clock-jump) |
 | MegaRAC shows `Session Expired` or the time is an hour off | [Separate the two clock changes](docs/first-boot/README.md#what-changed-after-i-set-the-clock) |
 | The firmware wizard appears stuck on `Processing` | [How I checked the update state](docs/first-boot/README.md#the-extra-confirmation) |
-| The NVMe adapter lights up but the drive is missing | [Compare both computers](docs/building-the-nas/README.md#what-the-led-told-me) |
+| The NVMe adapter lights up but the drive is missing | [Check for the PCI controller](docs/second-nvme/README.md#check-for-the-controller-first) |
+| A forum post says to use the second socket | [Identify the adapter first](docs/second-nvme/README.md#which-connector) |
+| The BIOS speed setting changed but the SSD is still missing | [Compare the link readings](docs/second-nvme/README.md#what-i-tried-on-f09) |
 | The rear fan spins but IPMI shows `No Reading` | [Check the sensor name](docs/fan-control/README.md#1-identify-the-sensor) |
 | The CPU fan reaches 3000 RPM after a map change | [Failed test and rollback](docs/fan-control/README.md#first-test) |
 | The monitoring graph is blank | [Check the sensor ID](docs/fan-control/README.md#monitoring) |

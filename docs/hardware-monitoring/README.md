@@ -83,4 +83,4 @@ For intermittent timeouts I would stagger the reads, then compare several rounds
 
 ---
 
-[← 04 · Memory compatibility and ECC errors](../memory-ecc/README.md) · [Handbook](../../README.md)
+[← 05 · Second NVMe, SlimSAS and PCIe](../second-nvme/README.md) · [Handbook](../../README.md)
