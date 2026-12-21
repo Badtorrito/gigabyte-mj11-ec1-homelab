@@ -42,6 +42,12 @@ On Hardwareluxx, [\_Dejan\_ shared the menu path in post #1608](https://www.hard
 3. Confirm ECC is still enabled and check the actual speed. MemTest86 showed **2134 MT/s** and Redfish reported **2133 MT/s**. The BIOS field is a clock in MHz. DDR transfers data twice per clock.
 4. Run the planned passes and compare the SEL after each one. Check the [event time](../hardware-monitoring/README.md#is-this-a-new-error) before counting an alert against this run.
 
+### Deciding whether a run passed
+
+- **Stop on a new uncorrectable event, data error or freeze.** Repeated corrections also ruled out a clean run for me. Save the screen and SEL. Keep the machine out of service. An incomplete pass with no visible error is inconclusive.
+- **Check the comparison.** Confirm the intended speed on the test screen, the same slot and module, ECC enabled, and a log covering the whole run. If a setting is pending, [check the BIOS queue](../bios-f09/README.md#check-the-active-settings). If POST fails, use the [recovery limits](../bios-f09/README.md#if-post-never-finishes) before attempting another change.
+- **For a clean run**, complete the planned passes with zero data errors and no new ECC messages on screen or in the SEL. Recheck after the next normal boot. One clean pass on my B1 test was evidence for a workaround. It did not qualify the module for every workload.
+
 ## What changed
 
 | Trial | What I observed |
@@ -58,6 +64,18 @@ On Hardwareluxx, [\_Dejan\_ shared the menu path in post #1608](https://www.hard
 - **The speed didn't change.** Compare pending and active BIOS values, then check the speed on the test screen. On one later attempt a Redfish request timed out even though the setting was queued. Read it back before retrying.
 - **The log names an empty slot.** Mine named `DIMM_P0_A0` with only B1 populated. Check the physical slot and [compare the two inventory views](../hardware-monitoring/README.md#when-the-slot-looks-wrong) before replacing anything.
 - **There are new ECC records.** Stop that run. Compare one variable at a time with a known-good compatible module or another supported slot. Restore your recorded values when abandoning a test. My original Auto setting had already produced errors. I would require a fresh test before trusting it with data.
+
+### Isolate a module or slot
+
+With power disconnected for each swap, label the modules privately. Hold the speed, ECC setting and test plan constant. Use only combinations listed for the board.
+
+| Comparison | What to do with the result |
+| --- | --- |
+| Swap only the module in the same slot | If errors follow one module in repeated comparisons, set it aside and verify a compatible replacement in that slot. |
+| Keep the known-good module and change only the supported slot | If the errors recur with different modules in the same physical position, check seating and the channel with the board supplier. Keep the suspect configuration out of service. |
+| Errors return at the lower speed too | Stop using 2133 as a workaround. Retain the logs and investigate the platform and DIMM compatibility together. |
+
+To undo this trial in Setup, restore the original values of both changed fields in the [settings table](#how-i-tested-2133-mts), check that ECC stays enabled, then save and verify the effective speed after POST. My starting values for both fields were `Auto`. If your starting values differ, restore yours. Restoring a failing setting is a diagnostic rollback only.
 
 On Linux I also checked [EDAC](https://docs.kernel.org/admin-guide/RAS/main.html) after boot. Where the driver exposes these files, this reads the controller counters.
 

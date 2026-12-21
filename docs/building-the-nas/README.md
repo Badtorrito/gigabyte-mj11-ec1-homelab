@@ -57,7 +57,11 @@ I also tried the BIOS F09 setting `Force to 5.0 GT/s` and restored `Auto` afterw
 > **Open question**  
 > I haven't isolated the cause. The comparison changed the computer and the connection path together. It can't tell me whether the cable, riser or board is responsible.
 
-In [chapter 05](../second-nvme/README.md) I trace the signal path, show the Linux checks and compare the results of both PCIe trials.
+**Start with the controller list.** If your layout looks like mine, identify the onboard SSD first. Then run the [three Linux checks](../second-nvme/README.md#check-for-the-controller-first) before moving anything.
+
+- **One controller, the onboard drive.** Trace [the cable, power and riser](../second-nvme/README.md#which-connector) with power disconnected. Retest after changing one item at a time.
+- **Two controllers, one disk.** Leave the cable in place and [check the driver and namespaces](../second-nvme/README.md#when-pci-sees-the-controller-but-linux-shows-no-disk).
+- **Two disks.** Match both models and capacities to the hardware you installed. A new device name on its own can be misleading.
 
 ## From the case to the sensors
 

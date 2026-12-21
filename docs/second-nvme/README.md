@@ -45,6 +45,22 @@ lspci -s 0000:03:00.0 -vv
 
 I compared `LnkCap` (capability) with `LnkSta` (negotiated link). Linux reported **8 GT/s x4** for the KIOXIA. Redfish showed `LanesInUse = 1` for the same drive. That reading belongs to the onboard drive. I had no equivalent link reading for the Samsung on `U2_2`.
 
+### When PCI sees the controller but Linux shows no disk
+
+This is a diagnostic branch for a different result from mine. Start with the **second** controller's address in `lspci -Dnnk`. Record the entry for the boot disk so you can leave it alone.
+
+1. Look for **Kernel driver in use** under that address. A driver listed only under **Kernel modules** is a candidate. If no driver is bound, check whether you intentionally assigned the controller to a VM. For a host-managed drive, check the installed kernel's NVMe support and the boot log before changing bindings.
+2. On a Linux host with systemd, use the first two commands to inspect the current boot and the block devices. If `nvme-cli` is available, [list-subsys](https://manpages.debian.org/bookworm/nvme-cli/nvme-list-subsys.1.en.html) also shows the controller paths. Keep the output private.
+
+```sh
+journalctl -k -b --no-pager | grep -iE 'nvme|pcie|aer'
+lsblk -d -o NAME,MODEL,SIZE,TRAN
+nvme list-subsys
+```
+
+3. Match the PCI address to the controller. A namespace is the storage area Linux can expose as a disk. If the driver is bound but no disk appears, look for initialisation errors, timeouts or resets associated with that controller. If the drive may contain data, stop before formatting, creating a namespace or adding anything to a pool. Test the drive in a known-good compatible slot during downtime.
+4. Confirm the expected model **and** capacity in `lsblk` after a normal boot. If the controller still resets or the drive appears only intermittently, keep it out of service and save the log for the device supplier.
+
 ## Which connector?
 
 > [!WARNING]
@@ -58,6 +74,13 @@ The most useful forum clue was also the easiest to misread. [BadMax02, post #263
 
 [WatchMySys](https://watchmysys.com/blog/2024/10/gigabyte-mj11-ec1-pcie-bifurcation/) saw only the first drive in a separate dual-NVMe test. I couldn't establish identical adapter wiring across these reports. I wouldn't buy a card on the strength of the socket number alone.
 
+### When the controller is missing
+
+1. Save the original PCI list and the active port settings. Shut down and disconnect all power. Check the labelled board port, both cable ends, the riser's specified supply, card seating and support. Stop if the power connector or cable pinout is uncertain.
+2. If you have a dual-M.2 card, check its own lane diagram. With power removed between trials, compare a single known-good SSD in each supported socket. With my single-socket AXAGON, there is no second M.2 socket to try.
+3. On the next boot check that the intended port is enabled and compare the full PCI listings. Look for the controller's identity, since its bus address can change. If it appears, [check the driver and disk](#when-pci-sees-the-controller-but-linux-shows-no-disk).
+4. If it is still missing, [compare a different card on the same path](#what-would-narrow-it-down). If that also fails, substitute a known-good cable, then a compatible riser, one at a time. Return to the recorded configuration between comparisons. I have no result that singles out a failed part.
+
 ## What I tried on F09
 
 I checked `U2_2` and its I/O ROM setting first. Both read `Enabled`. I then compared the PCI inventory and link readings after each trial.
@@ -69,6 +92,12 @@ I checked `U2_2` and its I/O ROM setting first. Both read `Enabled`. I then comp
 | Target speed, 20 December | F09 showed `Force to 5.0 GT/s` as active. All ten link readings I compared stayed the same. | No |
 
 I restored `1 Step` and `Auto` after their respective trials. After each rollback I compared all 331 active BIOS settings with my original snapshot. They matched. The speed trial left an important question open. **Did the limit ever reach U2_2?** I have no measurement showing that it did.
+
+### If forcing Gen2 made no difference
+
+Read the **active** value after POST and compare `LnkSta` on the same device or an identified upstream port before and after the test. A different `LnkCap` is only a capability change. With no endpoint and no verified port mapping, record the negotiated speed as unknown.
+
+If you changed a setting for this test, restore only that field to its recorded value, save, restart during downtime and [check the active value and the queue](../bios-f09/README.md#check-the-active-settings). Compare the PCI list again, including the onboard disk. My originals were `Auto` and `1 Step`. Neither trial recovered the Samsung. I would leave those experiments out of a first diagnosis.
 
 ## What would narrow it down?
 

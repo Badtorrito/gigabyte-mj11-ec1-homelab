@@ -20,7 +20,22 @@ I could see the [rear Noctua](../building-the-nas/README.md#inside-the-case) spi
 | `SYS_FAN_1` | `0xA0` / 160 | Backplane controller |
 | `SYS_FAN1` | `0xB9` / 185 | Onboard header, rear fan |
 
-Only the first entry existed in my original sensor list. Changing the monitoring filter alone wouldn't have given me a reading. The [channel map](#channel-map) shows what I added.
+Only the first entry existed in my original sensor list. Changing the monitoring filter alone wouldn't have given me a reading.
+
+**Choose the matching case after POST.** Run the [two read-only checks](#how-i-identified-the-sensor) below and keep the CPU fan reading as a reference. If the commands cannot reach the BMC, resolve local IPMI access first.
+
+| What the sensor list shows | Next step |
+| --- | --- |
+| `SYS_FAN1` has a plausible RPM value | Leave the map alone. If the graph is empty, [fix the filter](#monitoring). |
+| `SYS_FAN1` exists but has no RPM | [Check the fan and header](#when-the-sensor-exists-but-has-no-rpm) before touching the map. |
+| Only the underscored names exist and the CPU sensor works | Compare your FRU, BMC version and [channel assignments](#channel-map) with mine. This was my starting point for the [paired map](#the-paired-map). |
+
+### When the sensor exists but has no RPM
+
+1. Check that the host is on and the fan is actually spinning. If cooling has failed, stop the workload and shut down safely. A blank reading cannot establish that the fan has stopped.
+2. With the system shut down and all power disconnected, identify the board header by its printed label. Check the tach lead. For a comparison, connect a known-good compatible fan directly to the same header, leaving CPU cooling intact. Remove any splitter from that test.
+3. After POST, compare the exact sensor in IPMI and Redfish. If direct connection restores RPM, reintroduce the original fan and intermediate cable separately. Keep the combination that gives stable readings without affecting CPU cooling.
+4. If both fans spin but neither reports RPM, stop swapping parts. Record the header, sensor number and map version. My second entry, `SYS_FAN2` (186), stayed absent. I haven't verified control on that header.
 
 ## 2. What went wrong
 
@@ -88,6 +103,15 @@ I saved the BMC settings and fan profile before testing. The existing profile, w
 
 **The first attempt failed despite a valid rear RPM reading.** The CPU temperature stayed low and the saved profile matched in six checks. With the BMC still accessible I confirmed the test version and used *Clear external SKU*. After the BMC restarted I verified the original version, the 44 records, FRU, profile and actual fan speeds. This rollback was tested for the TACH-only version. I left the paired version in place.
 
+### Undoing the TACH-only test
+
+If CPU RPM jumps after a map import, check CPU, DIMM and board temperatures first. Never slow the fan to hide an alarm. If temperatures rise or cooling is uncertain, stop the workload and shut down safely.
+
+1. With the BMC reachable, check the active SDR version and fan profile against the backup. My failed test had version `1784052839`, six inputs, four outputs and the original profile.
+2. **Only for a confirmed, removable test overlay** with a known working underlying map, use *Clear external SKU* in the BMC's external SKU controls. This removes the external configuration and restarts the BMC. If the overlay predates your work or is needed by other hardware, leave it in place and get the correct recovery procedure first.
+3. When management access returns, repeat the [sensor checks](#how-i-identified-the-sensor). Compare the original sensor list, profile, FRU and both temperatures and RPM at the same idle load. My CPU returned to 1050–1200 RPM and the extra fan records disappeared. That loss of the new reading was expected.
+4. If the baseline doesn't return, stop. Don't clear the overlay again or import another package over an unknown state.
+
 ### Why adding an input may affect the CPU fan
 
 My model of the controller groups the fan inputs and PWM outputs in their order of appearance, including configured backplane sensors with no current reading. The mapping logic appears to require a whole number of inputs per output. Six inputs and four outputs fail that check. In the model the target ID becomes zero, which does not represent a 0% duty request.
@@ -118,11 +142,27 @@ For clarity, these are the **added elements only**. I placed the TACH entries af
 
 The BMC web interface accepted a local external map package containing only `model_patch/G431-MM0-OT.xml` as its payload. The XML fragments above cannot be imported on their own. I left `SKU.xml`, the FRU data, BIOS and firmware versions alone. I handled fan profiles separately. The host kept running while the BMC restarted.
 
+### Applying and checking a paired map
+
+I would take this route only if the onboard records are missing and I can restore a known working map. The original controller configuration and my fan profile were separate backups. An export of the settings alone did not give me a recovery image.
+
+1. Record the working SDR version, FRU names, CPU and rear RPM, temperatures and active rules. Confirm that local access will remain available when the management session drops. If you have only remote access, stop here.
+2. Match the exact board, product, firmware and original map. Compare the candidate with the [six routes](#channel-map). Reject any package that changes the existing routes, reuses a control point or adds TACH without its matching PWM output.
+3. I used the BMC's external map import with one verified `.zi_` package and waited for the BMC to restart. Keep the existing fan profile. If the import response is lost, check the active SDR version before doing anything else. Never submit the package twice because of a timeout. If you cannot verify the package or your controller has no matching import, ask the board supplier for a compatible map. The XML excerpts are insufficient to construct a verified package.
+4. After the controller returns, check the SDR version, local IPMI, Redfish and fan behaviour at idle. I monitored both fans for ten minutes and checked for new cooling alarms in the [event log](../hardware-monitoring/README.md#read-the-log). A new rear reading counts only if CPU cooling remains normal. If it changes unexpectedly, use the [rollback checks](#undoing-the-tach-only-test) before trying a profile.
+
 I checked the same 44 records plus the new 0xB9 and 0xBA entries, for 46 in all. I cross-checked the readings with local IPMI and Redfish. The CPU fan increased from 1050 to 1200 RPM, about 14%. At this point I had verified the tachometer and observed the CPU fan at idle. I still needed evidence that a rule targeting 185 could control the rear fan.
 
 ## Temperature rules
 
 I ran two separate trials. The first ended with a profile that had no rule for the rear fan. The second ended with a profile that explicitly controlled it. That difference matters when comparing the final speeds.
+
+### When the rear fan stays fast
+
+1. Check which profile is **active** and which rules target the rear sensor. Save a copy before editing. A profile that omits 185 gave me no way to request the previous rear speed.
+2. If an earlier profile already controlled that fan safely, select it and read it back. Otherwise, on my verified paired map I copied the working CPU profile, kept all six existing rules, added [two slope rules](#the-two-rules-i-kept) for 185 and selected the new copy. The percentages below are specific to my fans and low-load test.
+3. Compare CPU, DIMM and board temperatures and both speeds over several polling intervals at similar load. On my build the first sample after switching profiles could still show the old speed. Check both curves. A warm board can still request high RPM with a cool CPU.
+4. If the rear fan stays high after the temperatures settle, compare each rule's input and target with the saved profile. If either fan stalls or cooling changes unexpectedly, restore the last verified profile if safe, verify both fans, and shut down if cooling is uncertain. Don't lower a minimum to chase my RPM values.
 
 ### CPU rule trial
 
@@ -168,7 +208,10 @@ The response is consistent with the higher request taking precedence in this cas
 
 ## Monitoring
 
-If the monitoring graph is still blank, check the exact sensor number. My original filter watched **160**. After verifying the new sensor with IPMI and Redfish, I switched the filter to **185** and kept missing readings distinct from zero. If 185 is missing from the sensor list, go back to the [initial checks](#how-i-identified-the-sensor).
+1. Compare the live IPMI sensor name and number with the fan in Redfish. If neither has a fresh value, [check the sensor first](#1-identify-the-sensor).
+2. In the monitoring item, inspect the source value before filtering. My old filter selected `SYS_FAN_1` (160). I saved that configuration and selected the numeric ID **185** for the measured `SYS_FAN1`. Match the field and data type your collector actually returns. Don't rename the graph and leave the old filter in place.
+3. Wait for fresh samples. Compare their timestamps and RPM with the BMC. I got three consecutive readings of 1050 RPM. If the item updates but the graph stays blank, check the series binding and time range. If the source updates but the item does not, test its filter against a fresh response and restore the old filter if you selected the wrong channel.
+4. Keep missing readings distinct from zero. Check the missing-data alarm separately. A working graph alone doesn't prove that a notification will arrive.
 
 ## Limits
 
